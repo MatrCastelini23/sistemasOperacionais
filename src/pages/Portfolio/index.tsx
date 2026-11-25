@@ -1,12 +1,10 @@
 import { Header } from "../../components/Header"
 import { Footer } from "../../components/Footer"
-import { CardOsPortuguese } from "../../components/CardOs/Portugues"
+import { CardOs } from "../../components/CardOs"
 import { useNavigate, useParams } from "react-router-dom"
-import { osDetailsMap } from "../../data/dataOSPortugues/dataOsDetails"
-import { osDetailsMapIngles } from "../../data/dataOSIngles/dataOsDetails"
-import { type OSKey } from "../../data/dataOSPortugues/dataOS"
+import { osDetailsMapPortuguese, osDetailsMapEnglish } from "../../data/dataOS/dataOsDetails"
+import { type OSKey } from "../../data/dataOS/dataOS"
 import { useLanguage } from "../../context/languageContext"
-import { CardOsEnglish } from "../../components/CardOs/Ingles"
 
 const OS_LIST: { key: OSKey; label: string }[] = [
     { key: "linux", label: "Linux" },
@@ -20,8 +18,8 @@ const isOsKey = (value: string | undefined): value is OSKey => {
 
 export const Portifolio = () => {
     const navigate = useNavigate();
-    const { language } = useLanguage();
     const { os } = useParams<{ os: string }>();
+    const { language } = useLanguage();
 
     const osSelected: OSKey = isOsKey(os) ? os : "linux";
 
@@ -30,7 +28,7 @@ export const Portifolio = () => {
             <Header />
             <main className="max-w-4xl mx-auto px-6 py-16 flex flex-col gap-10">
                 <div>
-                    {language === "portuguese" ? <CardOsPortuguese os={osDetailsMap[osSelected]} /> : <CardOsEnglish os={osDetailsMapIngles[osSelected]} />}
+                    {language === "portuguese" ? <CardOs os={osDetailsMapPortuguese[osSelected]} /> : <CardOs os={osDetailsMapEnglish[osSelected]} />}
                 </div>
 
                 <div className="flex justify-center gap-4">

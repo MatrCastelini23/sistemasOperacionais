@@ -1,10 +1,19 @@
-import { type OsDetails } from "../../../data/dataOSPortugues/dataOsDetails";
+import { useLanguage } from "../../context/languageContext";
+import type { OsDetails } from "../../data/dataOS/dataOsDetails";
 
 type CardOsProps = {
     os: OsDetails;
 };
 
-export const CardOsPortuguese = ({ os }: CardOsProps) => {
+const title1 = { labelPortugues: "Aqui está mais detalhes sobre o OS", labelEnglish: "Here are more details about the OS." };
+const title2 = { labelPortugues: "Filosofia do criador", labelEnglish: "Creator's philosophy" };
+const title3 = { labelPortugues: "História detalhada", labelEnglish: "Detailed history" };
+const title4 = { labelPortugues: "Linha de versões", labelEnglish: "Lineup of versions" };
+const title5 = { labelPortugues: "Árvore genealógica", labelEnglish: "Family tree" };
+const title6 = { labelPortugues: "Fontes", labelEnglish: "Sources" };
+
+export const CardOs = ({ os }: CardOsProps) => {
+    const { language } = useLanguage();
     return (
         <div className="w-full max-w-3xl mx-auto rounded-lg border border-zinc-300 dark:border-zinc-800 bg-zinc-100 dark:bg-black text-black dark:text-zinc-100 shadow-2xl overflow-hidden transition-colors">
             <div className="flex items-center gap-2 px-4 py-3 border-b border-zinc-300 dark:border-zinc-800">
@@ -12,7 +21,7 @@ export const CardOsPortuguese = ({ os }: CardOsProps) => {
                 <span className="w-3 h-3 rounded-full bg-blue-600" />
                 <span className="w-3 h-3 rounded-full bg-emerald-700" />
                 <span className="ml-3 font-mono text-xs opacity-60">
-                    Aqui está mais detalhes sobre o OS
+                    {language === "portuguese" ? title1.labelPortugues : title1.labelEnglish}
                 </span>
             </div>
 
@@ -30,18 +39,18 @@ export const CardOsPortuguese = ({ os }: CardOsProps) => {
                 </div>
 
                 <section>
-                    <h3 className="font-mono text-sm opacity-60 mb-2">Filosofia do criador</h3>
+                    <h3 className="font-mono text-sm opacity-60 mb-2">{language === "portuguese" ? title2.labelPortugues : title2.labelEnglish}</h3>
                     <p className="text-sm opacity-90 leading-relaxed">{os.filosofiaCriador}</p>
                 </section>
 
                 <section>
-                    <h3 className="font-mono text-sm opacity-60 mb-2">História detalhada</h3>
+                    <h3 className="font-mono text-sm opacity-60 mb-2">{language === "portuguese" ? title3.labelPortugues : title3.labelEnglish}</h3>
                     <p className="text-sm opacity-90 leading-relaxed">{os.historiaDetalhada}</p>
                 </section>
 
                 {os.versoes && (
                     <section>
-                        <h3 className="font-mono text-sm opacity-60 mb-2">Linha de versões</h3>
+                        <h3 className="font-mono text-sm opacity-60 mb-2">{language === "portuguese" ? title4.labelPortugues : title4.labelEnglish}</h3>
                         <ul className="space-y-2">
                             {os.versoes.map((versao, i) => (
                                 <li key={i} className="flex gap-3 text-sm opacity-90">
@@ -55,7 +64,7 @@ export const CardOsPortuguese = ({ os }: CardOsProps) => {
 
                 {os.arvoreGenealogica && (
                     <section>
-                        <h3 className="font-mono text-sm opacity-60 mb-2">Árvore genealógica</h3>
+                        <h3 className="font-mono text-sm opacity-60 mb-2">{language === "portuguese" ? title5.labelPortugues : title5.labelEnglish}</h3>
                         <p className="text-xs font-mono opacity-50 mb-4">{os.arvoreGenealogica.raiz}</p>
                         <div className="flex flex-col gap-4">
                             {os.arvoreGenealogica.troncosPrincipais.map((tronco, i) => (
@@ -92,7 +101,7 @@ export const CardOsPortuguese = ({ os }: CardOsProps) => {
                 </section>
 
                 <section>
-                    <h3 className="font-mono text-sm opacity-60 mb-2">Fontes</h3>
+                    <h3 className="font-mono text-sm opacity-60 mb-2">{language === "portuguese" ? title6.labelPortugues : title6.labelEnglish}</h3>
                     <ul className="flex flex-wrap gap-2">
                         {os.fontes.map((fonte, i) => (
                             <li

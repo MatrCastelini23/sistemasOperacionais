@@ -1,7 +1,7 @@
 import { Header } from "../../components/Header"
 import { Footer } from "../../components/Footer"
 import { MessageCircle, Mail, Link2, GitCommitVertical } from "lucide-react";
-import { NAME, PHONE, EMAIL, GITHUB_URL, LINKDIN } from "../../data/dataSocial/dataSocial";
+import { NAME, PHONE, EMAIL, GITHUB_URL, LINKEDIN } from "../../data/dataSocial/dataSocial";
 import { useLanguage } from "../../context/languageContext";
 
 export const Contato = () => {
@@ -60,7 +60,7 @@ export const Contato = () => {
                     </a>
 
                     <a
-                        href={LINKDIN}
+                        href={LINKEDIN}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-3 rounded-lg border border-zinc-300 dark:border-zinc-800 px-4 py-3 text-sm opacity-80 hover:opacity-100 hover:bg-zinc-200 dark:hover:bg-zinc-900 transition-colors"

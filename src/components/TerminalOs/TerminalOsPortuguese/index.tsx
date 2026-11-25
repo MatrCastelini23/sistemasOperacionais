@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { DATA, type OSKey } from "../../../data/dataOSPortugues/dataOS";
+import { DATA, type OSKey } from "../../../data/dataOS/dataOS";
 import { useNavigate } from "react-router-dom";
 
 export const TerminalOsPortuguese = () => {

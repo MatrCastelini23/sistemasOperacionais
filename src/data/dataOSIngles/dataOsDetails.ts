@@ -1,25 +1,5 @@
 import { type OSKey } from "./dataOS";
-
-export type ArvoreGenealogica = {
-    raiz: string;
-    troncosPrincipais: {
-        nome: string;
-        gerenciadorPacotes: string;
-        filhos: { nome: string; perfil: string }[];
-    }[];
-};
-
-export type OsDetails = {
-    nome: string;
-    filosofiaCriador: string;
-    historiaDetalhada: string;
-    arvoreGenealogica?: ArvoreGenealogica;
-    versoes?: string[];
-    modusOperandi: string;
-    linguagem: string;
-    kernel: string;
-    fontes: string[];
-};
+import { type OsDetails } from "../dataOSPortugues/dataOsDetails";
 
 export const linuxInfo: OsDetails = {
     nome: "Linux",

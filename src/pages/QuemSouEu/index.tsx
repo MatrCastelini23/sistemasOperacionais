@@ -1,7 +1,7 @@
 import { Header } from "../../components/Header"
 import { Footer } from "../../components/Footer"
 import { MapPinned, Mail, Link2, GitCommitVertical } from "lucide-react"
-import { NAME, EMAIL, LINKDIN, GITHUB_URL } from "../../data/dataSocial/dataSocial"
+import { NAME, EMAIL, LINKEDIN, GITHUB_URL } from "../../data/dataSocial/dataSocial"
 import { useLanguage } from "../../context/languageContext"
 
 const STACK = [
@@ -54,7 +54,7 @@ export const QuemSouEu = () => {
                             GitHub
                         </a>
                         <a
-                            href={LINKDIN}
+                            href={LINKEDIN}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center justify-center md:justify-start gap-2 text-sm opacity-80 hover:opacity-100 transition-opacity"

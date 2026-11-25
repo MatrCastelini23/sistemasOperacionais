@@ -27,6 +27,6 @@
   },
   "include": [
     "src",
-    "src/pages/Portifolio/index.tsx"
+    "src/pages/Portfolio/index.tsx"
   ]
 }

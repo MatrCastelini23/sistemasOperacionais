@@ -19,7 +19,7 @@ Para o sistemas eu utilizei as tecnologias:
 - React-Router-Dom
 - Lucide React
 
-Toda a estilização do site foi criado com Tailwind utilizando as classes (className) direto nas tags HTML. <br> Para os icones utilizar o lucide-React e o estilizei com classes do TailWindCSS também. <br> O React mais o React-Router-Dom faz todo o trabalho de SLA (Single Page Application) assim todo o site é carregado em uma unica requisição no navegador.
+Toda a estilização do site foi criado com Tailwind utilizando as classes (className) direto nas tags HTML. <br> Para os icones utilizar o lucide-React e o estilizei com classes do TailWindCSS também. <br> O React mais o React-Router-Dom faz todo o trabalho de SPA (Single Page Application) assim todo o site é carregado em uma unica requisição no navegador.
 
 ### Páginas:
 
@@ -80,7 +80,7 @@ Toda a estilização do site foi criado com Tailwind utilizando as classes (clas
            │  │  └── index.tsx
            │  ├── NoRoute
            │  │  └── index.tsx
-           │  ├── Portifolio
+           │  ├── Portfolio
            │  │  └── index.tsx
            │  └── QuemSouEu
            │     └── index.tsx

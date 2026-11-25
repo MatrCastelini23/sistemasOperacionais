@@ -55,37 +55,39 @@ Toda a estilização do site foi criado com Tailwind utilizando as classes (clas
         │  ├── Logo.png
         │  └── icon.png
         ├── src
-           ├── assets
-           │  ├── hero.png
-           │  ├── react.svg
-           │  └── vite.svg
-           ├── components
-           │  ├── CardOs
-           │  │  └── index.tsx
-           │  ├── Footer
-           │  │  └── index.tsx
-           │  └── Header
-           │     └── index.tsx
-           ├── context
-           │  └── themeContext.tsx
-           ├── data
-           │  ├── dataOS.ts
-           │  ├── dataOsDetails.ts
-           ├── hooks
-           │  └── useLocalStorage.ts
-           ├── pages
-           │  ├── Contato
-           │  │  └── index.tsx
-           │  ├── Home
-           │  │  └── index.tsx
-           │  ├── NoRoute
-           │  │  └── index.tsx
-           │  ├── Portfolio
-           │  │  └── index.tsx
-           │  └── QuemSouEu
-           │     └── index.tsx
-           ├── App.tsx
-           ├── index.css
-           ├── main.tsx
-           └── routes.tsx
-
+            ├── components
+            │  ├── CardOs
+            │  │  └── index.tsx
+            │  ├── Footer
+            │  │  └── index.tsx
+            │  ├── Header
+            │  │  └── index.tsx
+            │  └── TerminalOs
+            │     └── index.tsx
+            ├── context
+            │  ├── languageContext.tsx
+            │  └── themeContext.tsx
+            ├── data
+            │  ├── dataOS
+            │  │  ├── dataOS.ts
+            │  │  └── dataOsDetails.ts
+            │  └── dataSocial
+            │     └── dataSocial.ts
+            ├── hooks
+            │  ├── useAnyContext.ts
+            │  └── useLocalStorage.ts
+            ├── pages
+            │  ├── Contato
+            │  │  └── index.tsx
+            │  ├── Home
+            │  │  └── index.tsx
+            │  ├── NoRoute
+            │  │  └── index.tsx
+            │  ├── Portfolio
+            │  │  └── index.tsx
+            │  └── QuemSouEu
+            │     └── index.tsx
+            ├── App.tsx
+            ├── index.css
+            ├── main.tsx
+            └── routes.tsx

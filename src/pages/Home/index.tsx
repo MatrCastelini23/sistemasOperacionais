@@ -1,8 +1,7 @@
 import { Header } from "../../components/Header"
 import { Footer } from "../../components/Footer"
 import { useLanguage } from "../../context/languageContext"
-import { TerminalOsPortuguese } from "../../components/TerminalOs/TerminalOsPortuguese"
-import { TerminalOsIngles } from "../../components/TerminalOs/TerminalOSIngles"
+import { TerminalOs } from "../../components/TerminalOs"
 
 export const Home = () => {
     const { language } = useLanguage();
@@ -36,7 +35,7 @@ export const Home = () => {
                     </div>
                 }
 
-                {language === "portuguese" ? <TerminalOsPortuguese /> : <TerminalOsIngles />}
+                <TerminalOs />
             </main>
             <Footer />
         </>

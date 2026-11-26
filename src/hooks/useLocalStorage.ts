@@ -9,9 +9,9 @@ export function useLocalStorage({ key, value }: IUseLocalStorage) {
     const [valor, setValor] = useState(() => {
         try {
             const stored = localStorage.getItem(key);
-            return stored ? stored : value;
+            return stored !== null ? stored : value;
         } catch (error) {
-            return value
+            return value;
         }
     })
 

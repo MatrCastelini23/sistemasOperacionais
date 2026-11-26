@@ -19,15 +19,15 @@ const isOsKey = (value: string | undefined): value is OSKey => {
 export const Portifolio = () => {
     const { os } = useParams<{ os: string }>();
     const { language } = useLanguage();
-
     const osSelected: OSKey = isOsKey(os) ? os : "linux";
+    const osDetails = language === "portuguese" ? osDetailsMapPortuguese : osDetailsMapEnglish;
 
     return (
         <>
             <Header />
             <main className="max-w-4xl mx-auto px-6 py-16 flex flex-col gap-10">
                 <div>
-                    {language === "portuguese" ? <CardOs os={osDetailsMapPortuguese[osSelected]} /> : <CardOs os={osDetailsMapEnglish[osSelected]} />}
+                    <CardOs os={osDetails[osSelected]} />
                 </div>
 
                 <div className="flex justify-center gap-4">

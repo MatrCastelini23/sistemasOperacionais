@@ -19,12 +19,7 @@ export function LanguageProvider({ children }: ILanguageProviderProps) {
     const [language, setLanguage] = useLocalStorage({ key: "language", value: "portuguese" });
 
     useEffect(() => {
-        const root = document.documentElement;
-        if (language === "portuguese") {
-            root.classList.add("portuguese");
-        } else {
-            root.classList.remove("portuguese");
-        }
+        document.documentElement.lang = language === "portuguese" ? "pt-BR" : "en";
     }, [language])
 
     function toggleLanguage() {

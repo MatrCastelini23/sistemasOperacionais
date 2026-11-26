@@ -2,7 +2,7 @@ import { Header } from "../../components/Header"
 import { Footer } from "../../components/Footer"
 import { MapPinned, Mail, Link2, GitCommitVertical } from "lucide-react"
 import { NAME, EMAIL, LINKEDIN, GITHUB_URL } from "../../data/dataSocial/dataSocial"
-import { useLanguage } from "../../context/languageContext"
+import { useLanguage } from "../../hooks/useLanguage";
 
 const STACK = [
     "HTML5",

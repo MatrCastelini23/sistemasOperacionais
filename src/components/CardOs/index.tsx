@@ -1,4 +1,4 @@
-import { useLanguage } from "../../context/languageContext";
+import { useLanguage } from "../../hooks/useLanguage";
 import type { OsDetails } from "../../data/dataOS/dataOsDetails";
 
 type CardOsProps = {

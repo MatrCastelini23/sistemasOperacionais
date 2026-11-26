@@ -2,7 +2,7 @@ import { Header } from "../../components/Header"
 import { Footer } from "../../components/Footer"
 import { MessageCircle, Mail, Link2, GitCommitVertical } from "lucide-react";
 import { NAME, PHONE, EMAIL, GITHUB_URL, LINKEDIN } from "../../data/dataSocial/dataSocial";
-import { useLanguage } from "../../context/languageContext";
+import { useLanguage } from "../../hooks/useLanguage";
 
 export const Contato = () => {
     const { language } = useLanguage();

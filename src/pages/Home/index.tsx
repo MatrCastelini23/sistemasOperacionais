@@ -1,6 +1,6 @@
 import { Header } from "../../components/Header"
 import { Footer } from "../../components/Footer"
-import { useLanguage } from "../../context/languageContext"
+import { useLanguage } from "../../hooks/useLanguage";
 import { TerminalOs } from "../../components/TerminalOs"
 
 const TEXT = [

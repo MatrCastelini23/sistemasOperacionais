@@ -4,7 +4,7 @@ import { CardOs } from "../../components/CardOs"
 import { Link, useParams } from "react-router-dom"
 import { osDetailsMapPortuguese, osDetailsMapEnglish } from "../../data/dataOS/dataOsDetails"
 import { type OSKey } from "../../data/dataOS/dataOS"
-import { useLanguage } from "../../context/languageContext"
+import { useLanguage } from "../../hooks/useLanguage";
 
 const OS_LIST: { key: OSKey; label: string }[] = [
     { key: "linux", label: "Linux" },

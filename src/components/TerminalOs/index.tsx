@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { DATA, type OSKey } from "../../data/dataOS/dataOS";
 import { useNavigate } from "react-router-dom";
-import { useLanguage } from "../../context/languageContext";
+import { useLanguage } from "../../hooks/useLanguage";
 
 export const TerminalOs = () => {
     const navigate = useNavigate();

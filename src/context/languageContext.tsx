@@ -1,19 +1,8 @@
-import { createContext, useEffect, type ReactNode } from "react";
+import { useEffect } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage";
-import { useAnyContext } from "../hooks/useAnyContext";
-
-type Language = "portuguese" | "english";
-
-interface ILanguageContextData {
-    language: Language;
-    toggleLanguage: () => void;
-}
-
-interface ILanguageProviderProps {
-    children: ReactNode;
-}
-
-const LanguageContext = createContext<ILanguageContextData | null>(null);
+import { LanguageContext } from "./languageContextValue";
+import type { Language } from "./languageContextValue";
+import type { ILanguageProviderProps } from "./languageContextValue";
 
 export function LanguageProvider({ children }: ILanguageProviderProps) {
     const [language, setLanguage] = useLocalStorage({ key: "language", value: "portuguese" });
@@ -31,8 +20,4 @@ export function LanguageProvider({ children }: ILanguageProviderProps) {
             {children}
         </LanguageContext.Provider>
     )
-}
-
-export function useLanguage() {
-    return useAnyContext(LanguageContext);
 }

@@ -1,10 +1,9 @@
-import { GitCommitVertical, Link, Mail, MessageCircle } from "lucide-react";
+import { GitCommitVertical, Link2, Mail, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 import { NAME, PHONE, EMAIL, GITHUB_URL } from "../../data/dataSocial/dataSocial";
-import { useNavigate } from "react-router-dom";
 import { useLanguage } from "../../context/languageContext";
 
 export const Footer = () => {
-    const navigate = useNavigate();
     const { language } = useLanguage();
 
     return (
@@ -16,13 +15,13 @@ export const Footer = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center md:justify-end gap-6">
-                    <a
-                        onClick={() => { navigate("/sobre") }}
+                    <Link
+                        to={"/sobre"}
                         className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer"
                     >
-                        <Link className="w-4 h-4" />
+                        <Link2 className="w-4 h-4" />
                         {language === "portuguese" ? "Sobre" : "About me"}
-                    </a>
+                    </Link>
                     <a
                         href={PHONE}
                         className="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-100 transition-colors"

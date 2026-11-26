@@ -1,7 +1,7 @@
 import { Header } from "../../components/Header"
 import { Footer } from "../../components/Footer"
 import { CardOs } from "../../components/CardOs"
-import { useNavigate, useParams } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
 import { osDetailsMapPortuguese, osDetailsMapEnglish } from "../../data/dataOS/dataOsDetails"
 import { type OSKey } from "../../data/dataOS/dataOS"
 import { useLanguage } from "../../context/languageContext"
@@ -17,7 +17,6 @@ const isOsKey = (value: string | undefined): value is OSKey => {
 };
 
 export const Portifolio = () => {
-    const navigate = useNavigate();
     const { os } = useParams<{ os: string }>();
     const { language } = useLanguage();
 
@@ -35,16 +34,17 @@ export const Portifolio = () => {
                     {OS_LIST.map((item) => {
                         const isActive = item.key === osSelected;
                         return (
-                            <button
+                            <Link
                                 key={item.key}
-                                onClick={() => navigate(`/portifolio/${item.key}`)}
+                                to={`/portifolio/${item.key}`}
                                 className={`px-5 py-2 rounded-full font-mono text-sm border transition-colors ${isActive
                                     ? "border-black dark:border-zinc-100 bg-zinc-200 dark:bg-zinc-900"
                                     : "border-zinc-300 dark:border-zinc-800 opacity-60 hover:opacity-100 hover:bg-zinc-200 dark:hover:bg-zinc-900"
                                     }`}
                             >
+
                                 {item.label}
-                            </button>
+                            </Link>
                         );
                     })}
                 </div>

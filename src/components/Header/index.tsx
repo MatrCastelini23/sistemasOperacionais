@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 import { useTheme } from "../../context/themeContext";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { useLanguage } from "../../context/languageContext";
@@ -14,35 +14,32 @@ const NAV_LINKS = [
 ]
 
 export const Header = () => {
-    const navigate = useNavigate();
     const { theme, toggleTheme } = useTheme();
     const { language, toggleLanguage } = useLanguage();
     const [menuOpen, setMenuOpen] = useState(false);
 
-    const goTo = (path: string) => {
-        navigate(path);
-        setMenuOpen(false);
-    }
-
     return (
         <header className="w-full bg-zinc-950 border-b border-zinc-800 mb-4 sm:mb-6 md:mb-8">
             <nav className="max-w-6xl mx-auto flex items-center justify-between px-6 py-3 sm:px-8 sm:py-4 min-h-[64px] sm:min-h-[72px] md:min-h-[80px]">
-                <img
-                    src={URL_IMG}
-                    alt="Logo"
-                    className="h-20 w-auto cursor-pointer"
-                    onClick={() => goTo('/')}
-                />
-
+                <Link
+                    to={'/'}
+                >
+                    <img
+                        src={URL_IMG}
+                        alt="Logo"
+                        className="h-20 w-auto cursor-pointer"
+                    />
+                </Link>
                 <ul className="hidden md:flex items-center gap-6 list-none">
                     {NAV_LINKS.map((link) => (
                         <li key={link.path}>
-                            <button
+                            <Link
                                 className="font-mono text-sm text-zinc-400 hover:text-zinc-100 transition-colors bg-transparent border-none cursor-pointer"
-                                onClick={() => goTo(link.path)}
+                                onClick={() => setMenuOpen(false)}
+                                to={link.path}
                             >
                                 {language === "portuguese" ? link.labelPortugues : link.labelEnglish}
-                            </button>
+                            </Link>
                         </li>
                     ))}
                 </ul>
@@ -85,12 +82,13 @@ export const Header = () => {
                         <ul className="flex flex-col gap-4 list-none">
                             {NAV_LINKS.map((link) => (
                                 <li key={link.path}>
-                                    <button
+                                    <Link
                                         className="font-mono text-sm text-zinc-400 hover:text-zinc-100 transition-colors bg-transparent border-none cursor-pointer"
-                                        onClick={() => goTo(link.path)}
+                                        onClick={() => setMenuOpen(false)}
+                                        to={link.path}
                                     >
                                         {language === "portuguese" ? link.labelPortugues : link.labelEnglish}
-                                    </button>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>

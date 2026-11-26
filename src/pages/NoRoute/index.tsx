@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 import { Header } from "../../components/Header"
 import { Footer } from "../../components/Footer"
 import { useLanguage } from "../../context/languageContext"
@@ -11,7 +11,6 @@ const LINKS = [
 ]
 
 export const NoRoute = () => {
-    const navigate = useNavigate();
     const { language } = useLanguage();
 
     return (
@@ -33,13 +32,13 @@ export const NoRoute = () => {
 
                 <div className="flex flex-wrap justify-center gap-4">
                     {LINKS.map((link) => (
-                        <button
+                        <Link
                             key={link.path}
-                            onClick={() => navigate(link.path)}
+                            to={link.path}
                             className="px-5 py-2 rounded-full font-mono text-sm border border-zinc-300 dark:border-zinc-800 opacity-70 hover:opacity-100 hover:bg-zinc-200 dark:hover:bg-zinc-900 transition-colors"
                         >
                             {language === "portuguese" ? link.labelPortugues : link.labelEnglish}
-                        </button>
+                        </Link>
                     ))}
                 </div>
             </main>

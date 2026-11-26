@@ -1,7 +1,7 @@
 import { GitCommitVertical, Link2, Mail, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { NAME, PHONE, EMAIL, GITHUB_URL } from "../../data/dataSocial/dataSocial";
-import { useLanguage } from "../../context/languageContext";
+import { useLanguage } from "../../hooks/useLanguage";
 
 export const Footer = () => {
     const { language } = useLanguage();

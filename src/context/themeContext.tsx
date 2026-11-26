@@ -1,19 +1,8 @@
-import { createContext, useEffect, type ReactNode } from "react";
+import { useEffect, } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage";
-import { useAnyContext } from "../hooks/useAnyContext";
-
-type Theme = "light" | "dark";
-
-interface ThemeContextData {
-    theme: Theme;
-    toggleTheme: () => void;
-}
-
-interface ThemeProviderProps {
-    children: ReactNode;
-}
-
-const ThemeContext = createContext<ThemeContextData | null>(null);
+import type { ThemeProviderProps } from "./themeContextValue";
+import { ThemeContext } from "./themeContextValue";
+import type { Theme } from "./themeContextValue";
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
     const [theme, setTheme] = useLocalStorage({ key: "theme", value: "light" });
@@ -36,8 +25,4 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
             {children}
         </ThemeContext.Provider>
     );
-}
-
-export function useTheme() {
-    return useAnyContext(ThemeContext);
 }

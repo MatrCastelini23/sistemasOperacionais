@@ -8,9 +8,9 @@ interface IUseLocalStorage {
 export function useLocalStorage({ key, value }: IUseLocalStorage) {
     const [valor, setValor] = useState(() => {
         try {
-            const stored = localStorage.getItem(key);
-            return stored !== null ? stored : value;
+            return localStorage.getItem(key) ?? value;
         } catch (error) {
+            reportError(error);
             return value;
         }
     })
@@ -19,7 +19,7 @@ export function useLocalStorage({ key, value }: IUseLocalStorage) {
         try {
             localStorage.setItem(key, valor);
         } catch (error) {
-            console.log(error);
+            reportError(error);
         }
     }, [key, valor])
 

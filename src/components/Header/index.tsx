@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom"
-import { useTheme } from "../../context/themeContext";
+import { useTheme } from "../../hooks/useTheme.";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import { useLanguage } from "../../context/languageContext";
 
